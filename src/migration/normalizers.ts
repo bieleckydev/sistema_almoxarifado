@@ -1,4 +1,5 @@
 import { normalizarCodigoItem } from '../core/utils/formatters';
+import { ITEM_CODIGO_REGEX } from '../core/domain/item.schema';
 import { normalizarMatricula } from '../core/domain/colaborador.schema';
 import type { SourceCellValue, SourceRecord } from './source-record';
 
@@ -97,11 +98,11 @@ export function normalizeCode(value: SourceCellValue, field: string): Normalized
 
   if (!normalized) {
     issues.push({ field, severity: 'error', message: 'Código vazio após normalização.' });
-  } else if (!/^(10|20|90|100|200|500|900)-[A-Z0-9\-\.]+$/.test(normalized)) {
+  } else if (!ITEM_CODIGO_REGEX.test(normalized)) {
     issues.push({
       field,
       severity: 'warning',
-      message: `Código "${normalized}" não segue o padrão de prefixos fabris cadastrados.`,
+      message: `Código "${normalized}" tem formato inválido.`,
     });
   }
 
