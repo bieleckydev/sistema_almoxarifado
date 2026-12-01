@@ -7,17 +7,13 @@ import {
 import { arredondar3 } from './quantidade';
 
 /**
- * Regex para validação de códigos padronizados do almoxarifado:
- * - 10-XXX: Matéria-prima produtiva (tubos de aço, perfis NBR/SAE)
- * - 20-XXX: Matéria-prima metálica (chapas e barras de aço/alumínio)
- * - 90-XXXX: Materiais improdutivos e consumíveis (flap, solda, brocas, EPIs)
- * - 100-XXXX: Peças acabadas e prontas para entrega
- * - 200-XXXX: Suportes e subconjuntos mecânicos
- * - 500-XXXX: Componentes e fixadores (eixos, buchas, pinos, parafusos)
- * - 900-XXXX: Materiais de embalagem e expedição
- * Também aceita códigos corporativos alfanuméricos com os prefixos permitidos e ponto/hífen.
+ * Formato do código de item: começa com letra ou número e aceita letras, números, hífen e ponto.
+ * Não há prefixo obrigatório (ex.: 91-138, 90-1105, PFF2, 12345).
+ *
+ * Espaço, barra e sublinhado ficam de fora porque `normalizarCodigoItem` os remove ou
+ * converte antes de buscar o item na entrada de NF-e.
  */
-export const ITEM_CODIGO_REGEX = /^(10|20|90|100|200|500|900)-[A-Za-z0-9\-\.]+$/;
+export const ITEM_CODIGO_REGEX = /^[A-Za-z0-9][A-Za-z0-9\-.]*$/;
 
 /**
  * Detalhes de embalagem e fator multiplicador para conversão de compra vs consumo.
@@ -50,7 +46,7 @@ export const ItemSchema = z.object({
     .toUpperCase()
     .regex(
       ITEM_CODIGO_REGEX,
-      'Código de item inválido. Deve seguir o padrão com prefixo fabril cadastrado'
+      'Código de item inválido. Use apenas letras, números, hífen e ponto, começando com letra ou número'
     ),
   descricao: z
     .string()

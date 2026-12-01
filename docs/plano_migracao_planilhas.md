@@ -246,7 +246,7 @@ Os registros normalizados serão validados pelos schemas Zod do domínio e por
 regras adicionais de migração:
 
 - unicidade de códigos e matrículas;
-- consistência de tipo e prefixo do item;
+- consistência do tipo do item (o código não exige prefixo);
 - quantidade positiva em movimentações;
 - ausência de saídas que gerem saldo negativo;
 - compatibilidade entre unidade, fator de conversão e quantidade;

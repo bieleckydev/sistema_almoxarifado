@@ -17,6 +17,12 @@ test('normaliza códigos industriais sem perder o valor original', () => {
   assert.equal(result.issues.length, 0);
 });
 
+test('não exige prefixo no código e alerta sobre formato inválido', () => {
+  assert.equal(normalizeCode('91-138', 'Código').issues.length, 0);
+  assert.equal(normalizeCode('PFF2', 'Código').issues.length, 0);
+  assert.equal(normalizeCode('91#138', 'Código').issues[0].severity, 'warning');
+});
+
 test('normaliza números brasileiros com separador decimal e milhar', () => {
   assert.equal(normalizeNumber('1.234,50', 'Quantidade').normalized, 1234.5);
   assert.equal(normalizeNumber('12,5', 'Quantidade').normalized, 12.5);

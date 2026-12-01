@@ -17,12 +17,6 @@ export interface ItemCreateDrawerProps {
   onItemCreated: (item: DashboardItem) => void;
 }
 
-const PREFIXOS_SUGERIDOS: Record<AbaEstoque, string[]> = {
-  mp: ['10-', '20-'],
-  imp: ['90-'],
-  motos: ['100-', '200-', '500-'],
-};
-
 const UNIDADES_OPCOES = [
   { valor: 'UNIDADE', label: 'un (Unidade)' },
   { valor: 'KG', label: 'kg (Quilograma)' },
@@ -52,11 +46,11 @@ export function ItemCreateDrawer({
   const [erro, setErro] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Inicializa com o prefixo sugerido ao abrir
+  // Reinicia o formulário ao abrir
   useEffect(() => {
     if (isOpen) {
       setDescricao('');
-      setCodigo(PREFIXOS_SUGERIDOS[aba][0] || '');
+      setCodigo('');
       setCategoria(METADADOS_ABAS[aba].titulo);
       setUnidade('UNIDADE');
       setEstoqueInicial(0);
@@ -233,12 +227,9 @@ export function ItemCreateDrawer({
                 required
                 value={codigo}
                 onChange={(e) => setCodigo(e.target.value.toUpperCase())}
-                placeholder="Ex: 10-0300"
+                placeholder="Ex: 91-138 ou PFF2"
                 className="p-2.5 font-mono uppercase rounded-xl border border-outline-variant/30 bg-surface-container-lowest text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
               />
-              <span className="text-[10px] text-outline">
-                Prefixos: {PREFIXOS_SUGERIDOS[aba].join(', ')}
-              </span>
             </label>
 
             <label className="flex flex-col gap-1.5 font-medium text-on-surface-variant">

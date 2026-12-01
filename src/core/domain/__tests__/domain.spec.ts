@@ -413,16 +413,31 @@ describe('1.2 — ItemSchema e Regras de Negócio de Itens', () => {
     assert.equal(parsed.clienteDestino, 'Shaman');
   });
 
-  it('deve rejeitar item com código fora dos prefixos homologados', () => {
-    const itemInvalido = {
-      id: 'item-err',
-      codigo: '55-INVALIDO',
-      descricao: 'Item com prefixo não reconhecido',
-      tipo: 'IMPRODUTIVO_CONSUMIVEL',
-      unidade: 'UNIDADE',
-    };
+  it('deve aceitar código com qualquer prefixo ou sem prefixo', () => {
+    for (const codigo of ['91-138', '55-ABC', 'PFF2', '12345', '7', 'A.1-B']) {
+      const parsed = ItemSchema.parse({
+        id: 'item-004',
+        codigo,
+        descricao: 'MASCARA PFF2 S/ VALVULA',
+        tipo: 'IMPRODUTIVO_CONSUMIVEL',
+        unidade: 'UNIDADE',
+      });
+      assert.equal(parsed.codigo, codigo);
+    }
+  });
 
-    assert.throws(() => ItemSchema.parse(itemInvalido), /Código de item inválido/);
+  it('deve rejeitar código vazio ou com caracteres não suportados', () => {
+    for (const codigo of ['', '   ', '-', '-138', '.5', '91 138', '91/138', '91_138']) {
+      const itemInvalido = {
+        id: 'item-err',
+        codigo,
+        descricao: 'Item com código malformado',
+        tipo: 'IMPRODUTIVO_CONSUMIVEL',
+        unidade: 'UNIDADE',
+      };
+
+      assert.throws(() => ItemSchema.parse(itemInvalido), /Código de item inválido/);
+    }
   });
 
   it('deve rejeitar estoque de segurança ou estoque atual negativos', () => {

@@ -168,6 +168,29 @@ describe('Fase 2 — Rotas de API do Catálogo de Itens (/api/itens)', () => {
       assert.ok(data.error.includes('Permissão insuficiente'));
     });
 
+    it('deve cadastrar improdutivo com prefixo livre ou sem prefixo (201 Created)', async () => {
+      for (const codigo of ['91-138', 'PFF2']) {
+        const response = await postItens(
+          new Request('http://localhost:3000/api/itens', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              codigo,
+              descricao: 'MASCARA PFF2 S/ VALVULA',
+              tipo: 'IMPRODUTIVO_CONSUMIVEL',
+              unidade: 'UNIDADE',
+              estoqueInicial: 0,
+              estoqueSeguranca: 10,
+              capacidadeMaxima: 1000,
+            }),
+          })
+        );
+
+        assert.equal(response.status, 201);
+        assert.equal((await response.json()).codigo, codigo);
+      }
+    });
+
     it('deve rejeitar cadastro com código já existente (409 Conflict)', async () => {
       const request = new Request('http://localhost:3000/api/itens', {
         method: 'POST',
@@ -191,7 +214,7 @@ describe('Fase 2 — Rotas de API do Catálogo de Itens (/api/itens)', () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          codigo: 'CODIGO-FORA-DO-PADRAO',
+          codigo: 'CODIGO/FORA DO PADRAO',
           descricao: 'AB', // curto demais
         }),
       });

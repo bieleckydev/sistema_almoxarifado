@@ -65,11 +65,11 @@ describe('Fase 3 — Operações de Estoque e Regras de Gaveta', () => {
       assert.equal(parsed.codigo, '100-MOTO-ELET-01');
     });
 
-    it('deve rejeitar códigos com prefixos inválidos ou formatos malformados', () => {
+    it('deve rejeitar códigos com formato malformado', () => {
       assert.throws(() => {
         CreateItemSchema.parse({
-          codigo: '88-INVALID-CODE',
-          descricao: 'Item com prefixo desconhecido',
+          codigo: '88/INVALID CODE',
+          descricao: 'Item com código malformado',
           categoria: 'Matéria-Prima',
           unidade: 'UNIDADE',
           estoqueSeguranca: 10,
