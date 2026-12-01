@@ -2,9 +2,9 @@ import { z } from 'zod';
 
 /**
  * Classificação principal do item no almoxarifado industrial.
- * - PRODUTIVO_MATERIA_PRIMA: Tubos de aço, chapas, perfis (prefixo 10-XXX, medidos em KG/Metros)
- * - IMPRODUTIVO_CONSUMIVEL: Flap, solda, brocas, EPIs, químicos (prefixo 90-XXXX)
- * - ACABADO: Peças usinadas/soldadas prontas para entrega a clientes (prefixo 100-XXXX)
+ * - PRODUTIVO_MATERIA_PRIMA: Tubos de aço, chapas, perfis (medidos em KG/Metros)
+ * - IMPRODUTIVO_CONSUMIVEL: Flap, solda, brocas, EPIs, químicos
+ * - ACABADO: Peças usinadas/soldadas prontas para entrega a clientes
  */
 export const TipoItemSchema = z.enum([
   'PRODUTIVO_MATERIA_PRIMA',
